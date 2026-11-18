@@ -2,6 +2,10 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 import aluno_service
+import curso_service
+
+alunos = aluno_service.listar()
+curso = curso_service.listar()
 
 
 @app.route("/")
@@ -35,9 +39,14 @@ def tabuadas():
     return render_template("tabuadas.html")
 
 @app.route("/aluno/")
-def listar_alunos():
-    alunos = aluno_service.listar()
-    return render_template("aluno/listar.html", alunos=alunos)
+def listar_aluno():
+    aluno = aluno_service.listar()
+    return render_template("aluno/listar.html", aluno=aluno)
+
+@app.route("/curso/")
+def listar_curso():
+    curso = curso_service.listar()
+    return render_template("aluno/curso.html", curso=curso)
 
 
 
