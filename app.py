@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 import aluno_service
@@ -43,10 +43,33 @@ def listar_aluno():
     aluno = aluno_service.listar()
     return render_template("aluno/listar.html", aluno=aluno)
 
+@app.route("/aluno/novo")
+def novo_aluno():
+
+    return render_template("aluno/form.html", aluno=None)
+
+@app.route("/aluno/salvar", methods=["POST"])
+def salvar_aluno():
+
+    id_aluno = request.form["id"]
+
+    nome = request.form["nome"]
+
+    telefone = request.form["telefone"]
+
+    cidade = request.form["cidade"]
+
+    if id_aluno == "":
+        aluno_service.cadastrar(nome, telefone, cidade)
+
+    return redirect("/aluno/")
+
 @app.route("/curso/")
 def listar_curso():
     curso = curso_service.listar()
     return render_template("aluno/curso.html", curso=curso)
+
+
 
 
 
