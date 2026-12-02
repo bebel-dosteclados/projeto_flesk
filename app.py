@@ -3,10 +3,13 @@ from flask import Flask, render_template, request, redirect
 app = Flask(__name__)
 import aluno_service
 import curso_service
+import professor_service
+import disciplina_service
 
 alunos = aluno_service.listar()
 curso = curso_service.listar()
-
+professor = professor_service.listar()
+disciplina = disciplina_service.listar() 
 
 @app.route("/")
 def index():
@@ -68,6 +71,59 @@ def salvar_aluno():
 def listar_curso():
     curso = curso_service.listar()
     return render_template("aluno/curso.html", curso=curso)
+
+@app.route("/professor/")
+def listar_professor():
+    professor = professor_service.listar()
+    return render_template("professor/listar.html", professor=professor)
+
+@app.route("/professor/novo")
+def novo_professor():
+
+    return render_template("professor/form.html", professor=None)
+
+@app.route("/professor/salvar", methods=["POST"])
+def salvar_professor():
+
+    id_professor = request.form["id"]
+
+    nome = request.form["nome"]
+
+    email = request.form["telefone"]
+
+    titulação = request.form["cidade"]
+
+    if id_professor == "":
+        professor_service.cadastrar(nome, email, titulação)
+
+    return redirect("/professor/")
+
+@app.route("/disciplina/")
+def listar_disciplina():
+    disciplina = disciplina_service.listar()
+    return render_template("disciplina/listar.html", disciplina=disciplina)
+
+@app.route("/disciplina/novo")
+def novo_disciplina():
+
+    return render_template("disciplina/form.html", disciplina=None)
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+
+    id_disciplina = request.form["id"]
+
+    nome = request.form["nome"]
+
+    cargahorária = request.form["cargahorária"]
+
+    semestre = request.form["semestre"]
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, cargahorária, semestre )
+
+    return redirect("/disciplina/")
+
 
 
 
