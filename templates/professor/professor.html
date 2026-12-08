@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Professores</title>
+</head>
+<body>
+
+    <h1>Professores</h1>
+
+    <a href="/professor/novo">Novo professor</a>
+
+    <a href="/">Voltar ao início</a>
+
+    <table border="1">
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Titulação</th>
+        </tr>
+
+        {% for professor in professores %}
+        <tr>
+            <td>{{ professor.id }}</td>
+            <td>{{ professor.nome }}</td>
+            <td>{{ professor.email }}</td>
+            <td>{{ professor.titulacao }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <p>Total: {{ professores|length }} professor(es)</p>
+
+</body>
+</html>

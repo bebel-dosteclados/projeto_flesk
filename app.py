@@ -3,12 +3,12 @@ from flask import Flask, render_template, request, redirect
 app = Flask(__name__)
 import aluno_service
 import curso_service
-import professor_service
+import listar_professores_dados
 import disciplina_service
 
 alunos = aluno_service.listar()
 curso = curso_service.listar()
-professor = professor_service.listar()
+professor = listar_professores_dados.listar()
 disciplina = disciplina_service.listar() 
 
 @app.route("/")
@@ -73,40 +73,39 @@ def listar_curso():
     return render_template("aluno/curso.html", curso=curso)
 
 @app.route("/professor/")
-def listar_professor():
-    professor = professor_service.listar()
-    return render_template("professor/listar.html", professor=professor)
+def listar_professores():
+    professores = listar_professores_dados()
+
+    return render_template(
+        "professor/listar.html",
+        professores=professores
+    )
 
 @app.route("/professor/novo")
 def novo_professor():
+    return render_template("professor/form.html")
 
-    return render_template("professor/form.html", professor=None)
+
 
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
-
-    id_professor = request.form["id"]
-
     nome = request.form["nome"]
+    email = request.form["email"]
+    titulacao = request.form["titulacao"]
 
-    email = request.form["telefone"]
-
-    titulação = request.form["cidade"]
-
-    if id_professor == "":
-        professor_service.cadastrar(nome, email, titulação)
+    listar_professores_dados(nome, email, titulacao)
 
     return redirect("/professor/")
 
 @app.route("/disciplina/")
 def listar_disciplina():
     disciplina = disciplina_service.listar()
-    return render_template("disciplina/listar.html", disciplina=disciplina)
+    return render_template("disciplina/disciplina.html", disciplina=disciplina)
 
 @app.route("/disciplina/novo")
 def novo_disciplina():
 
-    return render_template("disciplina/form.html", disciplina=None)
+    return render_template("disciplina/formd.html", disciplina=None)
 
 @app.route("/disciplina/salvar", methods=["POST"])
 def salvar_disciplina():

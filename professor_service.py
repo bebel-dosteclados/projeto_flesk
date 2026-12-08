@@ -1,31 +1,36 @@
-lista_professor = [
-    {"id": 1, "Nome": "Ana Souza",
-     "Email": "ana@gmail.com", "Titulação": "Mestre"},
-    {"id": 2, "Nome": "Bruno Lima",
-     "Email": "bruno@gmail.com", "Titulação": "Doutor"},
-    {"id": 3, "Nome": "Carla Mendes",
-     "Email": "carla@gmail.com", "Titulação": "Especialista"},
+
+professores = [
+    {
+        "id": 1,
+        "nome": "Marcos Oliveira",
+        "email": "marcos@exemplo.com",
+        "titulacao": "Mestre"
+    },
+    {
+        "id": 2,
+        "nome": "Paula Ribeiro",
+        "email": "paula@exemplo.com",
+        "titulacao": "Doutora"
+    },
+    {
+        "id": 3,
+        "nome": "Renato Alves",
+        "email": "renato@exemplo.com",
+        "titulacao": "Especialista"
+    }
 ]
+
+
 def listar():
-    return lista_professor
+    return professores
 
 
-def cadastrar(nome, email , titulação):
-
-    if len(lista_professor) == 0:
-        novo_id = 1
-
-    else:
-        ultimo = lista_professor[-1]
-        novo_id = ultimo["id"] + 1
-
-    professor = {
-        "id": novo_id,
+def cadastrar(nome, email, titulacao):
+    novo_professor = {
+        "id": len(professores) + 1,
         "nome": nome,
         "email": email,
-        "titulação": titulação,
+        "titulacao": titulacao
     }
 
-    lista_professor.append(professor)
-
-    return professor
+    professores.append(novo_professor)
