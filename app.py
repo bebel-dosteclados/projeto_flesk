@@ -148,7 +148,7 @@ def salvar_professor():
         professor_service.cadastrar(nome, email, titulacao)
     else:
         professor_service.editar(int(id_professor), nome, email, titulacao)
-      
+        return redirect("/professor/")
         
 @app.route("/professor/<int:id_professor>/remover", methods=["POST"])
 def remover_professor(id_professor):
