@@ -40,11 +40,14 @@
                    class="btn btn-outline-primary btn-sm">
                    Editar
                 </a>
+ <form action="/professor/{{ professor.id }}/remover" method="POST"
+      style="display:inline;">
 
-                <a href="/professor/{{ professor.id }}/excluir"
-                   class="btn btn-outline-danger btn-sm"
-                   onclick="return confirm('Deseja realmente excluir este aluno?')">
-                   Excluir
+    <button type="submit"
+            class="btn btn-outline-danger btn-sm"
+            onclick="return confirm('Deseja realmente excluir este professor?')">
+        Excluir
+                
                 </a>
               </td>
             </tr>
