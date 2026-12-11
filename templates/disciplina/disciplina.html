@@ -1,7 +1,7 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,6 +39,7 @@
                         <th>Nome</th>
                         <th>Carga horária</th>
                         <th>Semestre</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
 
@@ -51,12 +52,33 @@
                         <td>{{ disciplina.nome }}</td>
                         <td>{{ disciplina.carga_horaria }}</td>
                         <td>{{ disciplina.semestre }}</td>
+
+                        <td>
+
+                            <a href="/disciplina/{{ disciplina.id }}/editar"
+                               class="btn btn-outline-primary btn-sm">
+                                Editar
+                            </a>
+
+                            <form action="/disciplina/{{ disciplina.id }}/remover"
+                                  method="POST"
+                                  style="display:inline;">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Deseja realmente excluir esta disciplina?')">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </td>
                     </tr>
 
                     {% else %}
 
                     <tr>
-                        <td colspan="4" class="text-center">
+                        <td colspan="5" class="text-center">
                             Nenhuma disciplina cadastrada.
                         </td>
                     </tr>
@@ -78,3 +100,5 @@
 
 </body>
 </html>
+
+

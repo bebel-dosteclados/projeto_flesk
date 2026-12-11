@@ -1,68 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formulário de Disciplina</title>
-  <!-- Bootstrap: o visual vem pronto, pela internet -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Formulário de Disciplina</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body class="bg-light">
-  <div class="container py-4">
+
+<div class="container py-4">
+
     <div class="row justify-content-center">
-      <div class="col-md-8 col-lg-6">
 
+        <div class="col-md-8 col-lg-6">
 
-        <h1 class="h3 mb-3">Formulário de Disciplina</h1>
+            <h1 class="h3 mb-3">Formulário de Disciplina</h1>
 
+            <div class="card shadow-sm">
 
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <form action="/disciplina/salvar" method="post">
+                <div class="card-body">
 
+                    <form action="/disciplina/salvar" method="post">
 
-              <!-- id: vazio no cadastro; preenchido na edição (próxima aula) -->
-              <input type="hidden" name="id" value="{{ disicplina.id if disciplina else '' }}">
-			  
-			  
+                        <input type="hidden" name="id"
+                               value="{{ disciplina.id if disciplina else '' }}">
 
+                        <div class="mb-3">
 
-              <div class="mb-3">
-                <label for="nome" class="form-label">nome</label>
-                <input type="text" class="form-control" id="nome" name="nome"
-                       value="{{ disciplina.nome if disciplina else '' }}" required>
-              </div>
+                            <label for="nome" class="form-label">
+                                Nome
+                            </label>
 
+                            <input type="text"
+                                   class="form-control"
+                                   id="nome"
+                                   name="nome"
+                                   value="{{ disciplina.nome if disciplina else '' }}"
+                                   required>
 
-              <div class="mb-3">
-                <label for="cargahorária" class="form-label">carga_horaria</label>
-                <input type="text" class="form-control" id="carga_horaria" name="carga_horaria"
-                       value="{{ disciplina.cargahorária if disciplina else '' }}" required>
-              </div>
+                        </div>
 
+                        <div class="mb-3">
 
-              <div class="mb-3">
-                <label for="semeste" class="form-label">semestre</label>
-                <input type="text" class="form-control" id="semestre" name="semestre"
-                       value="{{ disciplina.semestre if semestre else '' }}" required>
-              </div>
+                            <label for="carga_horaria" class="form-label">
+                                Carga horária
+                            </label>
 
+                            <input type="text"
+                                   class="form-control"
+                                   id="carga_horaria"
+                                   name="carga_horaria"
+                                   value="{{ disciplina.carga_horaria if disciplina else '' }}"
+                                   required>
 
+                        </div>
 
+                        <div class="mb-3">
 
+                            <label for="semestre" class="form-label">
+                                Semestre
+                            </label>
 
+                            <input type="text"
+                                   class="form-control"
+                                   id="semestre"
+                                   name="semestre"
+                                   value="{{ disciplina.semestre if disciplina else '' }}"
+                                   required>
 
-              <button type="submit" class="btn btn-primary">Salvar</button>
-              <a href="/disciplina/" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
 
+                        <button type="submit" class="btn btn-primary">
+                            Salvar
+                        </button>
 
-            </form>
-          </div>
+                        <a href="/disciplina/" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
         </div>
-
-
-      </div>
     </div>
-  </div>
+</div>
+
 </body>
 </html>
